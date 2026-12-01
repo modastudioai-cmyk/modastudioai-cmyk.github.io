@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soforth — A short study</title>
+  <meta name="description" content="Tell us where to look. We study your website and Instagram and send you a short study in your own colors and fonts." />
+  <link rel="canonical" href="https://asksoforth.com/study.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Soforth" />
+  <meta property="og:title" content="Soforth — A short study" />
+  <meta property="og:description" content="Tell us where to look. We study your website and Instagram and send you a short study in your own colors and fonts." />
+  <meta property="og:url" content="https://asksoforth.com/study.html" />
+  <meta property="og:image" content="https://asksoforth.com/images/editorial.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Soforth — A short study" />
+  <meta name="twitter:description" content="Tell us where to look. We study your website and Instagram and send you a short study in your own colors and fonts." />
+  <meta name="twitter:image" content="https://asksoforth.com/images/editorial.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&amp;display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f5f0e8;
+      color: #1c1a15;
+      font-family: Inter, Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 52px;
+      height: 62px;
+      background: rgba(245,240,232,0.96);
+      border-bottom: 1px solid #d5ccb8;
+      backdrop-filter: blur(16px);
+    }
+    .nav-logo {
+      font-family: Newsreader, Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1c1a15;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.1rem; }
+    .nav-back, .nav-entrance {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 15px;
+      color: #1c1a15;
+      text-decoration: none;
+    }
+    .nav-entrance { color: #5c564c; }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 64px 28px 96px;
+    }
+    .eyebrow {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #a8532e;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: Newsreader, Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.3rem, 4vw, 3.35rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .lead {
+      margin-top: 1rem;
+      max-width: 38em;
+      color: #3c3832;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+    .note {
+      margin-top: 0.85rem;
+      color: #5c564c;
+      font-size: 0.95rem;
+    }
+    .panel {
+      margin-top: 2.4rem;
+      border: 1px solid #d5ccb8;
+      border-top: 2px solid #b65a32;
+      background: #f7f1e6;
+      padding: 1.45rem 1.35rem 1.2rem;
+    }
+    .field { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.77rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #3d3a32;
+      margin-bottom: 7px;
+    }
+    input, textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 0;
+      border-bottom: 1px solid #c6b99f;
+      background: transparent;
+      color: #1c1a15;
+      font-family: Inter, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      padding: 12px 2px;
+      border-radius: 0;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-bottom-color: #b65a32; }
+    textarea { min-height: 120px; resize: vertical; }
+    .hp { position: absolute; left: -9999px; }
+    .row {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #d5ccb8;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn {
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      font-family: Inter, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 1.25rem;
+      border-radius: 0;
+      cursor: pointer;
+    }
+    .btn-dark { background: #b65a32; color: #fff; }
+    .btn-dark:hover { background: #a8532e; color: #fff; }
+    .btn:disabled { cursor: wait; opacity: 0.7; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid #b65a32;
+      outline-offset: 3px;
+    }
+    .error { color: #8c5c3c; font-size: 0.95rem; margin-top: 0.85rem; }
+    .next {
+      margin-top: 1.6rem;
+      max-width: 38em;
+      color: #3c3832;
+    }
+    .next a { color: #1c1a15; }
+    .legal-foot { width: min(760px, 100%); margin: 0 auto; padding: 0 22px 40px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; color: #5c564c; }
+    .legal-foot a { display: inline-flex; align-items: center; min-height: 44px; color: #5c564c; }
+    @media (max-width: 760px) {
+      nav { height: auto; min-height: 56px; padding: 0 16px; }
+      .nav-logo { font-size: 1.1rem; letter-spacing: 0.08em; }
+      .nav-links { gap: 0.7rem; }
+      .nav-back, .nav-entrance { font-size: 14px; }
+      .wrap { padding: 36px 16px 72px; }
+      .panel { padding: 1.2rem 1rem 1rem; }
+      .row { justify-content: stretch; }
+      .btn { width: 100%; }
+      h1, .lead { overflow-wrap: break-word; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="/studio/">SOFORTH</a>
+    <div class="nav-links">
+      <a class="nav-entrance" href="/">Entrance</a>
+      <a class="nav-back" href="/studio/">Back to Studio</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <span class="eyebrow">A short study</span>
+    <h1>See your brand the way we see it.</h1>
+    <p class="lead">Tell us where to look. We study your website and Instagram and send you a short study in your own colors and fonts: what you already have, your Instagram in your look, and one campaign idea built from what's true about your business.</p>
+    <p class="note">Complimentary. We take on a few each month and reply to every request.</p>
+
+    <form class="panel" id="study-form" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="business">Business name</label>
+        <input id="business" name="business" autocomplete="organization" />
+      </div>
+      <div class="field">
+        <label for="website">Website</label>
+        <input id="website" name="website" type="text" inputmode="url" placeholder="yourbusiness.com" autocomplete="url" />
+      </div>
+      <div class="field">
+        <label for="instagram">Instagram</label>
+        <input id="instagram" name="instagram" type="text" placeholder="@yourhandle" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="message">Anything we should know?</label>
+        <textarea id="message" name="message"></textarea>
+      </div>
+      <div class="hp">
+        <input type="text" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      </div>
+      <p class="error" id="study-error" role="alert" hidden></p>
+      <div class="row">
+        <button class="btn btn-dark" id="study-submit" type="submit">Request my study</button>
+      </div>
+    </form>
+
+    <p class="next">Want the whole brand, every channel, and a plan? That's the <a href="/strategy-session.html">Strategy Session</a>.</p>
+  </main>
+
+  <footer class="legal-foot">
+    <span>Soforth LLC · Colorado</span>
+    <a href="mailto:hello@asksoforth.com">hello@asksoforth.com</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('study-form');
+      var errorEl = document.getElementById('study-error');
+      var button = document.getElementById('study-submit');
+      var lookMessage = 'Add your website or Instagram so we know where to look.';
+      var fallback = 'Something went wrong. Please email hello@asksoforth.com.';
+
+      function showError(message) {
+        errorEl.hidden = false;
+        errorEl.textContent = message;
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+        if (!form.reportValidity()) return;
+
+        var data = new FormData(form);
+        var website = String(data.get('website') || '').trim();
+        var instagram = String(data.get('instagram') || '').trim();
+        if (!website && !instagram) {
+          showError(lookMessage);
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'Sending…';
+
+        fetch('https://ops.asksoforth.com/api/study-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: String(data.get('name') || '').trim(),
+            email: String(data.get('email') || '').trim(),
+            business: String(data.get('business') || '').trim(),
+            website: website,
+            instagram: instagram,
+            message: String(data.get('message') || '').trim(),
+            company_url: String(data.get('company_url') || '').trim()
+          })
+        }).then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (body) {
+            return { response: response, body: body };
+          });
+        }).then(function (result) {
+          if (result.response.ok && result.body && result.body.ok === true) {
+            var thanks = document.createElement('p');
+            thanks.className = 'lead';
+            thanks.setAttribute('role', 'status');
+            thanks.textContent = "Thank you. We'll study your brand and reply within a few days from hello@asksoforth.com.";
+            form.replaceWith(thanks);
+            return;
+          }
+          var message = result.body && typeof result.body.error === 'string' && result.body.error
+            ? result.body.error
+            : fallback;
+          showError(message);
+          button.disabled = false;
+          button.textContent = 'Request my study';
+        }).catch(function () {
+          showError(fallback);
+          button.disabled = false;
+          button.textContent = 'Request my study';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
