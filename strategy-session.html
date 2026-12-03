@@ -523,6 +523,28 @@
       if (!response.ok) {
         throw new Error('Submission failed');
       }
+
+      try {
+        return await response.json();
+      } catch {
+        return null;
+      }
+    }
+
+    function readLeadId(result) {
+      if (!result || result.ok !== true || result.lead_id == null) return '';
+      if (typeof result.lead_id !== 'string' && typeof result.lead_id !== 'number') return '';
+      return String(result.lead_id).trim();
+    }
+
+    function showRepeatIntakeMessage() {
+      const heading = submittedState.querySelector('h2');
+      const first = submittedState.querySelector('p');
+      if (heading) heading.textContent = 'Thank you. Your intake is in.';
+      if (first) first.textContent = 'We’ll email your next step within one business day.';
+      submittedState.querySelectorAll('p.hint').forEach((hint) => {
+        if (!hint.hasAttribute('data-capacity-waitlist')) hint.hidden = true;
+      });
     }
 
     form.addEventListener('submit', async (event) => {
@@ -564,8 +586,16 @@
         payload.turnstile_token = turnstileToken;
       }
 
+      let leaving = false;
       try {
-        await submitQualification(payload);
+        const result = await submitQualification(payload);
+        const leadId = readLeadId(result);
+        if (leadId) {
+          leaving = true;
+          window.location.assign('https://ops.asksoforth.com/full-study?lead=' + encodeURIComponent(leadId));
+          return;
+        }
+        if (result && result.ok === true) showRepeatIntakeMessage();
         panel.style.display = 'none';
         submittedState.style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -576,8 +606,10 @@
           try { window.turnstile.reset(turnstileWidgetId); } catch (_) { /* ignore */ }
         }
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Start the full study';
+        if (!leaving) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Start the full study';
+        }
       }
     });
 
