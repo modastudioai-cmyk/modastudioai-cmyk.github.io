@@ -110,7 +110,7 @@
       color: #3d3a32;
       margin-bottom: 7px;
     }
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       min-height: 46px;
       border: 0;
@@ -123,7 +123,16 @@
       border-radius: 0;
       outline: none;
     }
-    input:focus, textarea:focus { border-bottom-color: #b65a32; }
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 28px;
+      background-image: linear-gradient(45deg, transparent 50%, #5c564c 50%), linear-gradient(135deg, #5c564c 50%, transparent 50%);
+      background-position: calc(100% - 16px) calc(50% - 1px), calc(100% - 10px) calc(50% - 1px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+    input:focus, textarea:focus, select:focus { border-bottom-color: #b65a32; }
     textarea { min-height: 120px; resize: vertical; }
     .hp { position: absolute; left: -9999px; }
     .row {
@@ -151,7 +160,7 @@
     .btn-dark { background: #b65a32; color: #fff; }
     .btn-dark:hover { background: #a8532e; color: #fff; }
     .btn:disabled { cursor: wait; opacity: 0.7; }
-    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
       outline: 2px solid #b65a32;
       outline-offset: 3px;
     }
@@ -217,6 +226,18 @@
         <input id="instagram" name="instagram" type="text" placeholder="@yourhandle" autocomplete="off" />
       </div>
       <div class="field">
+        <label for="heard_from">How did you hear about us?</label>
+        <select id="heard_from" name="heard_from">
+          <option value="" selected>Choose one</option>
+          <option>Instagram</option>
+          <option>Google or another search</option>
+          <option>ChatGPT or another AI</option>
+          <option>A friend or client</option>
+          <option>Another business</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
         <label for="message">Anything we should know?</label>
         <textarea id="message" name="message"></textarea>
       </div>
@@ -279,6 +300,7 @@
             website: website,
             instagram: instagram,
             message: String(data.get('message') || '').trim(),
+            heard_from: String(data.get('heard_from') || '').trim(),
             company_url: String(data.get('company_url') || '').trim()
           })
         }).then(function (response) {
