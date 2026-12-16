@@ -30,7 +30,8 @@
   }
   function go(i) {
     current = Math.max(0, Math.min(slides.length - 1, i));
-    track.scrollTo({ left: current * track.clientWidth, behavior: "smooth" });
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollTo({ left: current * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
     update();
   }
   function settle() {
