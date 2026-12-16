@@ -24,7 +24,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: #f5f0e8; color: #1c1a15; font-family: Inter, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
     nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 5vw, 52px); height: 62px; background: rgba(245,240,232,0.96); border-bottom: 1px solid #d5ccb8; backdrop-filter: blur(16px); }
-    .nav-logo { font-family: Newsreader, Georgia, serif; font-size: 1.35rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #1c1a15; text-decoration: none; }
+    .nav-logo { display: inline-flex; align-items: center; min-height: 44px; font-family: Newsreader, Georgia, serif; font-size: 1.35rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #1c1a15; text-decoration: none; }
     .nav-back { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: #1c1a15; text-decoration: none; }
     main { width: min(720px, 100%); margin: 0 auto; padding: 56px 22px 72px; }
     .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #a8532e; }
@@ -49,7 +49,7 @@
   <main>
     <p class="eyebrow">Soforth</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated 3 December 2026</p>
+    <p class="updated">Last updated 14 December 2026</p>
 
     <p>Soforth LLC (“Soforth”, “we”) is a creative studio in Colorado. This policy explains what we collect when you use asksoforth.com, request a study or work with us, and what we do with it.</p>
 
@@ -59,12 +59,14 @@
       <li><strong>Engagement details:</strong> signed agreements, scheduling details, messages you send us, and the files and information you share in your private workspace.</li>
       <li><strong>Payments:</strong> handled by Square. We see that a payment was made and its amount; we never see or store your card number.</li>
       <li><strong>Spam protection:</strong> the study form uses Cloudflare Turnstile to check that a person, not a bot, sent it. Cloudflare processes basic technical data to do this.</li>
+      <li><strong>Public business information:</strong> a business’s website and Instagram, which we use to research businesses we may contact and to prepare studies.</li>
     </ul>
     <p>This site does not use advertising cookies, analytics trackers or tracking pixels. Fonts are loaded from Google Fonts, which receives your browser’s IP address to deliver them.</p>
 
     <h2>How we use it</h2>
     <ul>
       <li>To prepare your study and reply to you.</li>
+      <li>To prepare your study with the help of AI tools. A person at Soforth reviews every study.</li>
       <li>To send your agreement, take your payment and schedule your walkthrough.</li>
       <li>To deliver the work you hire us for, inside your private workspace.</li>
       <li>To keep records we are required to keep, such as signed agreements and payments.</li>
@@ -72,13 +74,19 @@
     <p>We collect only what we need for these purposes. We don’t sell your information or share it for advertising.</p>
 
     <h2>Who helps us</h2>
-    <p>We use a small number of service providers to run Soforth: Supabase (secure database and file storage), Vercel (hosting), Resend (email), Square (payments), Calendly (scheduling your walkthrough), Cloudflare (spam protection) and Anthropic (the AI model inside your workspace, used under terms that do not allow it to train on your data). Each receives only what it needs to do its job.</p>
+    <p>We use a small number of service providers to run Soforth: Supabase (secure database and file storage), Vercel (hosting), Resend (email), Square (payments), Google (Google Workspace, for email and our internal records), Cloudflare (spam protection) and Anthropic (the AI model inside your workspace, used under terms that do not allow it to train on your data). Each receives only what it needs to do its job.</p>
 
     <h2>How long we keep it</h2>
     <p>Study requests that don’t go ahead are deleted within 12 months. Client records, agreements and payment records are kept for as long as the law requires, usually seven years. Ask us any time to delete what we don’t need to keep.</p>
 
     <h2>Your choices</h2>
     <p>You can ask to see, correct or delete the information we hold about you, or ask us to stop emailing you. Write to <a href="mailto:hello@asksoforth.com">hello@asksoforth.com</a> and we’ll reply within 30 days.</p>
+
+    <h2>If we contacted you</h2>
+    <p>We sometimes contact businesses we think we can help, using public business information. If you’d like us to stop, reply to our email or write to <a href="mailto:hello@asksoforth.com">hello@asksoforth.com</a>, and we’ll remove you from our list.</p>
+
+    <h2>Children</h2>
+    <p>This site and our services are for businesses and adults. We don’t knowingly collect information from anyone under 18.</p>
 
     <h2>Changes</h2>
     <p>If we change this policy, we’ll update the date above. Significant changes will be emailed to current clients.</p>
@@ -91,6 +99,7 @@
     <a href="mailto:hello@asksoforth.com">hello@asksoforth.com</a>
     <a href="/privacy.html">Privacy</a>
     <a href="/terms.html">Terms</a>
+    <a href="/accessibility.html">Accessibility</a>
   </footer>
 </body>
 </html>

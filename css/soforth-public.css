@@ -1329,9 +1329,10 @@ a { color: inherit; }
 .tour__why, .tour__points { margin: 1.1rem 0 0; padding: 0; list-style: none; }
 .tour__why li, .tour__points li { padding: 0.75rem 0; border-top: 1px solid var(--line-a); color: var(--quiet); font-size: 15px; line-height: 1.5; }
 .tour__why strong { display: block; color: var(--ink); font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 1.2rem; }
-.tour__dots { display: flex; justify-content: center; gap: 0.45rem; margin-top: 1.2rem; }
-.tour__dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(28, 26, 21, 0.2); cursor: pointer; }
-.tour__dot.is-on { background: var(--orange); }
+.tour__dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin-top: 1.2rem; }
+.tour__dot { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.tour__dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(28, 26, 21, 0.2); }
+.tour__dot.is-on::before { background: var(--orange); }
 @media (min-width: 900px) {
   .tour__slide { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 3rem; align-items: center; }
 }
@@ -1426,8 +1427,8 @@ a { color: inherit; }
 .learn--stage .tour__head .kicker, .learn--stage > .kicker { color: #d4a27f; }
 .learn--stage .tour__count { color: #9a8f7e; }
 .learn--stage .tour__btn { background: transparent; color: #f5f0e8; border-color: #3a352e; }
-.learn--stage .tour__dot { background: rgba(245, 240, 232, 0.22); }
-.learn--stage .tour__dot.is-on { background: #d4a27f; }
+.learn--stage .tour__dot::before { background: rgba(245, 240, 232, 0.22); }
+.learn--stage .tour__dot.is-on::before { background: #d4a27f; }
 .learn--stage .tour__slide { padding: 2.4rem 60px 5.5rem; overflow: visible; }
 .learn--stage .tour__track { overflow-y: hidden; }
 .learn--stage .tour__text h3 { color: #f5f0e8; }
@@ -1647,6 +1648,8 @@ a { color: inherit; }
 
 /* Legal footer (25 Nov 2026): business name, contact, Privacy and Terms. */
 .site-foot--legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; color: var(--quiet); font-size: 15px; }
+.page-entrance .site-foot--legal,
+.page-entrance .site-foot--legal a { color: var(--on-dark); }
 
 /* ------------------------------------------------------------------
    The signature brushstroke (25 Nov 2026). It paints itself in on the

@@ -43,6 +43,9 @@
       backdrop-filter: blur(16px);
     }
     .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       font-family: Newsreader, Georgia, serif;
       font-size: 1.35rem;
       font-weight: 500;
@@ -94,6 +97,7 @@
       color: #5c564c;
       font-size: 0.95rem;
     }
+    .note a { color: #1c1a15; }
     .panel {
       margin-top: 2.4rem;
       border: 1px solid #d5ccb8;
@@ -207,11 +211,11 @@
     <form class="panel" id="study-form" novalidate>
       <div class="field">
         <label for="name">Your name</label>
-        <input id="name" name="name" autocomplete="name" required />
+        <input id="name" name="name" autocomplete="name" required aria-required="true" />
       </div>
       <div class="field">
         <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required />
+        <input id="email" name="email" type="email" autocomplete="email" required aria-required="true" />
       </div>
       <div class="field">
         <label for="business">Business name</label>
@@ -248,6 +252,7 @@
       <div class="row">
         <button class="btn btn-dark" id="study-submit" type="submit">Request my study</button>
       </div>
+      <p class="note">By requesting a study, you agree to our <a href="/terms.html">Terms</a> and <a href="/privacy.html">Privacy Policy</a>. We'll only email you about your study.</p>
     </form>
 
     <p class="next">Want the whole brand, every channel, and a plan? Ask for it when we send your short study.</p>
@@ -258,6 +263,7 @@
     <a href="mailto:hello@asksoforth.com">hello@asksoforth.com</a>
     <a href="/privacy.html">Privacy</a>
     <a href="/terms.html">Terms</a>
+    <a href="/accessibility.html">Accessibility</a>
   </footer>
 
   <script>
