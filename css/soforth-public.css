@@ -1,9 +1,7 @@
-/* Measured against bone #F5F0E8 and expressive orange #B65A32.
-   Hue of #B65A32 is 0.0505 and saturation is 0.725.
-   --orange-ink keeps that hue and saturation and lowers value
-   until small text clears WCAG AA 4.5:1. #A8532E is 4.70:1.
-   Bone on #B65A32 is 4.12:1, so small type on an orange field
-   uses white, which is 4.67:1. Artwork stays #B65A32. */
+/* Brand Kit v2 tokens. Bone #F5F0E8, Ink #1C1A15, Stage Black #0C0B09,
+   Espresso #2E2520, Burnt Orange #B65A32 for punctuation and large fields,
+   Functional Orange #A8532E for CTA fill on Bone with a Bone label (4.70:1).
+   Forest #173B32 and Sky #BBD9E7 are campaign-only accents. */
 
 :root {
   --bone: #f5f0e8;
@@ -14,6 +12,10 @@
   --orange: #b65a32;
   --orange-ink: #a8532e;
   --on-orange: #ffffff;
+  --cta: #a8532e;
+  --cta-hover: #8f4526;
+  --forest: #173b32;
+  --sky: #bbd9e7;
 }
 
 * { box-sizing: border-box; }
@@ -563,11 +565,21 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-family: Newsreader, Georgia, serif;
-  font-weight: 500;
-  font-size: 1.35rem;
-  letter-spacing: 0.12em;
   text-decoration: none;
+}
+.site-head__mark img,
+.nav-logo img,
+.wordmark img {
+  display: block;
+  width: auto;
+  height: 1.35rem;
+}
+.page-entrance .wordmark img { height: auto; width: min(100%, 16.5rem); max-width: 100%; object-fit: contain; }
+@media (min-width: 720px) {
+  .page-entrance .wordmark img { width: min(100%, 22rem); }
+}
+@media (min-width: 1040px) {
+  .page-entrance .wordmark img { width: min(100%, 26rem); }
 }
 .site-nav {
   display: flex;
@@ -630,15 +642,15 @@ a { color: inherit; }
   min-height: 48px;
   margin-top: 1.35rem;
   padding: 0 1.25rem;
-  background: var(--orange);
-  color: var(--on-orange);
+  background: var(--bone);
+  color: var(--ink);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
 }
-.close__book:hover { background: var(--orange-ink); }
+.close__book:hover { background: #efe8dc; color: var(--ink); }
 .close__book:focus-visible { outline-color: var(--bone); }
 .page-studio .close { border-top: 3px solid var(--orange); }
 .close__mail { margin: 0.35rem 0 0; }
@@ -650,6 +662,13 @@ a { color: inherit; }
   font-size: 15px;
   text-decoration: underline;
   text-underline-offset: 0.22em;
+}
+@media (max-width: 760px) {
+  .site-head__inner { flex-wrap: wrap; align-items: flex-start; }
+  .site-nav { flex-wrap: wrap; width: 100%; justify-content: flex-start; }
+  .site-nav a { white-space: normal; }
+  .page-studio .opener h1,
+  .page-studio .lede { overflow-wrap: anywhere; }
 }
 @media (max-width: 389px) {
   .site-head__mark { font-size: 1.15rem; letter-spacing: 0.08em; }
@@ -1753,3 +1772,104 @@ a { color: inherit; }
   100% { --px: 88%; --py: 72%; }
 }
 
+
+
+/* Brand Kit v2 studio alignment */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  background: var(--cta);
+  color: var(--bone);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.cta:hover { background: var(--cta-hover); color: var(--bone); }
+.cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem 1.2rem; align-items: center; margin-top: 1.2rem; }
+.page-studio .proof,
+.page-studio .concepts,
+.page-studio .method,
+.page-studio .journey { padding: 3.2rem var(--gutter) 2.8rem; border-top: 1px solid var(--line-a); }
+.page-studio .proof { background: var(--bone); }
+.page-studio .concepts { background: var(--sand); }
+.page-studio .method { background: var(--bone); }
+.page-studio .journey { background: var(--sand); }
+.page-studio .proof h2,
+.page-studio .concepts h2,
+.page-studio .method h2,
+.page-studio .journey h2 {
+  margin-top: 0.45rem;
+  max-width: 16em;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.proof__note, .concepts__note, .method__note, .journey__note {
+  margin-top: 0.9rem;
+  max-width: 40em;
+  color: #3c3832;
+}
+.concept-grid, .method-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+.concept-card, .method-card {
+  padding: 1.2rem 1.1rem 1.15rem;
+  background: var(--bone);
+  border-top: 3px solid var(--ink);
+}
+.concept-card--forest { background: var(--forest); color: var(--bone); border-top-color: var(--sky); }
+.concept-card--sky { background: var(--sky); color: var(--ink); border-top-color: var(--forest); }
+.concept-card h3, .method-card h3 {
+  margin: 0.35rem 0 0.55rem;
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 500;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+}
+.concept-card p, .method-card p { margin: 0.35rem 0 0; }
+.concept-card .disclosure {
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+}
+.concept-card--forest .disclosure { color: var(--sky); }
+.concept-card--sky .disclosure { color: var(--forest); }
+.method-card span {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cta);
+}
+.journey__steps { margin: 1.3rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
+.journey__steps li { padding-top: 0.8rem; border-top: 1px solid var(--line-a); }
+.journey__steps span { color: var(--cta); font-size: 12px; letter-spacing: 0.12em; }
+.journey__steps strong { display: block; margin-top: 0.2rem; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 1.25rem; }
+.journey__steps em { display: block; margin-top: 0.25rem; color: #3c3832; font-style: normal; }
+.workspace-link { display: inline-flex; margin-top: 1rem; color: var(--ink); text-decoration: underline; text-underline-offset: 0.22em; }
+@media (min-width: 800px) {
+  .concept-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .method-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .journey__steps { grid-template-columns: 1fr 1fr; }
+}
