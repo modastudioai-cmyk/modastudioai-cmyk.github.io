@@ -37,7 +37,7 @@ Form fields, required fields, names, values, payloads, inline functional JS, Tur
 ## Preserve
 
 - Strategy Session destination (`strategy-session.html`)
-- Working public email `mailto:modastudio.ai@gmail.com`
+- Working public email `mailto:hello@asksoforth.com`
 - `window.MODA_STRATEGY_INTAKE_ENDPOINT`
 - `window.MODA_TURNSTILE_SITE_KEY`
 - `window.MODA_SUPABASE_FUNCTIONS_ORIGIN`
@@ -59,8 +59,8 @@ Form fields, required fields, names, values, payloads, inline functional JS, Tur
 2. Book Strategy Call → `strategy-session.html`
 3. Intake still posts to the existing Edge function
 4. No legal-entity claim on the public pages
-5. The prohibited non-Gmail public address is absent from the public pages
-6. `mailto:modastudio.ai@gmail.com` is present
+5. Public pages use `mailto:hello@asksoforth.com`
+6. No personal mailbox is listed as the public contact
 7. Nav label for package depths reads **Work with Soforth** (anchor `#install` unchanged)
 8. Microcopy reads **Start with a Strategy Session.**
 9. `intake-config.js` on Pages is still the baseline file and was not overwritten by this package

@@ -15,11 +15,11 @@
   <meta property="og:title" content="Start your full study" />
   <meta property="og:description" content="These questions tell us what we can’t see from outside. Your full study arrives within three business days of your payment." />
   <meta property="og:url" content="https://asksoforth.com/strategy-session.html" />
-  <meta property="og:image" content="https://asksoforth.com/images/editorial.jpg" />
+  <meta property="og:image" content="https://asksoforth.com/assets/og-soforth.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Start your full study" />
   <meta name="twitter:description" content="These questions tell us what we can’t see from outside. Your full study arrives within three business days of your payment." />
-  <meta name="twitter:image" content="https://asksoforth.com/images/editorial.jpg" />
+  <meta name="twitter:image" content="https://asksoforth.com/assets/og-soforth.png" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -48,6 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/soforth-public.css?v=sf1222t" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -115,7 +116,7 @@
       letter-spacing: -0.03em;
       line-height: 1.05;
     }
-    .capacity-line { margin: 0.75rem 0 0; font-size: 0.95rem; color: #a8532e; }
+    .capacity-line { margin: 0.75rem 0 0; font-size: 0.95rem; color: #1c1a15; }
     .lead {
       margin-top: 1rem;
       max-width: 38em;
@@ -135,7 +136,7 @@
       font-size: 12px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #a8532e;
+      color: #1c1a15;
       margin-bottom: 0.7rem;
     }
     .step-title {
@@ -172,7 +173,7 @@
       border-radius: 0;
       outline: none;
     }
-    input:focus, textarea:focus, select:focus { border-bottom-color: #b65a32; }
+    input:focus, textarea:focus, select:focus { border-bottom-color: #1c1a15; }
     textarea { min-height: 120px; resize: vertical; }
     .row {
       margin-top: 1.25rem;
@@ -204,7 +205,7 @@
     .btn-light { background: transparent; border: 1px solid #1c1a15; color: #1c1a15; }
     .btn-light:hover { background: #1c1a15; color: #f5f0e8; }
     a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-      outline: 2px solid #b65a32;
+      outline: 2px solid #1c1a15;
       outline-offset: 3px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -260,15 +261,16 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#content">Skip to content</a>
   <nav>
-    <a class="nav-logo" href="/studio/" aria-label="Soforth"><img src="/assets/soforth-wordmark.svg" alt="" width="148" height="22" /></a>
+    <a class="nav-logo" href="/" aria-label="Soforth"><img src="/assets/soforth-wordmark.svg" alt="SOFORTH" width="148" height="22" /></a>
     <div class="nav-links">
-      <a class="nav-entrance" href="/">Entrance</a>
-      <a class="nav-back" href="/studio/">Back to Studio</a>
+      <a class="nav-entrance" href="/">Home</a>
+      <a class="nav-back" href="/studio/">Studio</a>
     </div>
   </nav>
 
-  <main class="wrap">
+  <main id="content" class="wrap">
     <span class="eyebrow">Full study</span>
     <h1 data-capacity-waitlist="Join the Soforth waitlist">Start your full study</h1>
     <p class="capacity-line" data-capacity-line hidden></p>
@@ -383,7 +385,7 @@
     </section>
   </main>
   <footer class="legal-foot">
-    <span>Soforth LLC · Colorado</span>
+    <span>© 2026 Soforth LLC · Colorado</span>
     <a href="mailto:hello@asksoforth.com">hello@asksoforth.com</a>
     <a href="/privacy.html">Privacy</a>
     <a href="/terms.html">Terms</a>
@@ -402,17 +404,18 @@
     // Production: Supabase Edge Function (canonical). Set full URL in intake-config.js.
     const STRATEGY_INTAKE_EDGE_PATH = '/functions/v1/strategy-intake-submit';
     const STRATEGY_INTAKE_ENDPOINT = isLocal
-      ? (window.MODA_STRATEGY_INTAKE_ENDPOINT ||
-          (window.MODA_SUPABASE_FUNCTIONS_ORIGIN
-            ? `${String(window.MODA_SUPABASE_FUNCTIONS_ORIGIN).replace(/\/$/, '')}${STRATEGY_INTAKE_EDGE_PATH}`
+      ? (window.SOFORTH_STRATEGY_INTAKE_ENDPOINT || window.MODA_STRATEGY_INTAKE_ENDPOINT ||
+          ((window.SOFORTH_SUPABASE_FUNCTIONS_ORIGIN || window.MODA_SUPABASE_FUNCTIONS_ORIGIN)
+            ? `${String(window.SOFORTH_SUPABASE_FUNCTIONS_ORIGIN || window.MODA_SUPABASE_FUNCTIONS_ORIGIN).replace(/\/$/, '')}${STRATEGY_INTAKE_EDGE_PATH}`
             : ''))
-      : (window.MODA_SUPABASE_FUNCTIONS_ORIGIN
-          ? `${String(window.MODA_SUPABASE_FUNCTIONS_ORIGIN).replace(/\/$/, '')}${STRATEGY_INTAKE_EDGE_PATH}`
+      : ((window.SOFORTH_SUPABASE_FUNCTIONS_ORIGIN || window.MODA_SUPABASE_FUNCTIONS_ORIGIN)
+          ? `${String(window.SOFORTH_SUPABASE_FUNCTIONS_ORIGIN || window.MODA_SUPABASE_FUNCTIONS_ORIGIN).replace(/\/$/, '')}${STRATEGY_INTAKE_EDGE_PATH}`
           : '');
 
-    window.MODA_STRATEGY_INTAKE_ENDPOINT =
-      window.MODA_STRATEGY_INTAKE_ENDPOINT || STRATEGY_INTAKE_ENDPOINT;
-    window.MODA_TURNSTILE_SITE_KEY = window.MODA_TURNSTILE_SITE_KEY || '';
+    window.SOFORTH_STRATEGY_INTAKE_ENDPOINT =
+      window.SOFORTH_STRATEGY_INTAKE_ENDPOINT || window.MODA_STRATEGY_INTAKE_ENDPOINT || STRATEGY_INTAKE_ENDPOINT;
+    window.SOFORTH_TURNSTILE_SITE_KEY =
+      window.SOFORTH_TURNSTILE_SITE_KEY || window.MODA_TURNSTILE_SITE_KEY || '';
   </script>
 
   <script>
@@ -452,7 +455,7 @@
     }
 
     function getTurnstileSiteKey() {
-      return String(window.MODA_TURNSTILE_SITE_KEY || '').trim();
+      return String(window.SOFORTH_TURNSTILE_SITE_KEY || window.MODA_TURNSTILE_SITE_KEY || '').trim();
     }
 
     function ensureTurnstileWidget() {
@@ -509,7 +512,7 @@
     });
 
     async function submitQualification(payload) {
-      const endpoint = String(window.MODA_STRATEGY_INTAKE_ENDPOINT || '').trim();
+      const endpoint = String(window.SOFORTH_STRATEGY_INTAKE_ENDPOINT || window.MODA_STRATEGY_INTAKE_ENDPOINT || '').trim();
       if (!endpoint) {
         throw new Error('Intake endpoint not configured.');
       }
