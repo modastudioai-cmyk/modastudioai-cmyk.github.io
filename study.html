@@ -6,9 +6,6 @@
   <title>Soforth — A short study</title>
   <meta name="description" content="Tell us where to look. We study your website and Instagram and send you a short study in your own colors and fonts." />
   <link rel="canonical" href="https://asksoforth.com/study.html" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Soforth" />
   <meta property="og:title" content="Soforth — A short study" />
@@ -45,7 +42,6 @@
       border-bottom: 1px solid #d5ccb8;
       backdrop-filter: blur(16px);
     }
-    .nav-logo img { display: block; width: auto; height: 1.35rem; }
     .nav-logo {
       display: inline-flex;
       align-items: center;
@@ -165,11 +161,11 @@
       border-radius: 0;
       cursor: pointer;
     }
-    .btn-dark { background: #a8532e; color: #f5f0e8; }
-    .btn-dark:hover { background: #8f4526; color: #f5f0e8; }
+    .btn-dark { background: #b65a32; color: #fff; }
+    .btn-dark:hover { background: #a8532e; color: #fff; }
     .btn:disabled { cursor: wait; opacity: 0.7; }
     a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-      outline: 2px solid #1c1a15;
+      outline: 2px solid #b65a32;
       outline-offset: 3px;
     }
     .error { color: #8c5c3c; font-size: 0.95rem; margin-top: 0.85rem; }
@@ -182,9 +178,9 @@
     .legal-foot { width: min(760px, 100%); margin: 0 auto; padding: 0 22px 40px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; color: #5c564c; }
     .legal-foot a { display: inline-flex; align-items: center; min-height: 44px; color: #5c564c; }
     @media (max-width: 760px) {
-      nav { height: auto; min-height: 56px; padding: 8px 16px; flex-wrap: wrap; gap: 0.4rem 0.8rem; }
+      nav { height: auto; min-height: 56px; padding: 0 16px; }
       .nav-logo { font-size: 1.1rem; letter-spacing: 0.08em; }
-      .nav-links { gap: 0.7rem; flex-wrap: wrap; }
+      .nav-links { gap: 0.7rem; }
       .nav-back, .nav-entrance { font-size: 14px; }
       .wrap { padding: 36px 16px 72px; }
       .panel { padding: 1.2rem 1rem 1rem; }
@@ -199,7 +195,7 @@
 </head>
 <body>
   <nav>
-    <a class="nav-logo" href="/studio/" aria-label="Soforth"><img src="/assets/soforth-wordmark.svg" alt="" width="148" height="22" /></a>
+    <a class="nav-logo" href="/studio/">SOFORTH</a>
     <div class="nav-links">
       <a class="nav-entrance" href="/">Entrance</a>
       <a class="nav-back" href="/studio/">Back to Studio</a>
@@ -210,7 +206,7 @@
     <span class="eyebrow">A short study</span>
     <h1>See your brand the way we see it.</h1>
     <p class="lead">Tell us where to look. We study your website and Instagram and send you a short study in your own colors and fonts: what you already have, your Instagram in your look, and one campaign idea built from what's true about your business.</p>
-    <p class="note">Tell us about your brand, website and Instagram. A complimentary short study is offered selectively after we review fit and talk. We reply to every request.</p>
+    <p class="note">Complimentary. We take on a few each month and reply to every request.</p>
 
     <form class="panel" id="study-form" novalidate>
       <div class="field">
@@ -322,7 +318,7 @@
             var thanks = document.createElement('p');
             thanks.className = 'lead';
             thanks.setAttribute('role', 'status');
-            thanks.textContent = "Thank you. We received your note. If a short study is a fit, we will follow up from hello@asksoforth.com.";
+            thanks.textContent = "Thank you. Your complimentary Short Study will arrive within one business day, from hello@asksoforth.com.";
             form.replaceWith(thanks);
             return;
           }

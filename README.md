@@ -1,12 +1,9 @@
-# Soforth
+# MODA STUDIO.AI
 
-Public website for Soforth, a creative strategy studio for founder-led brands.
+Public website repository for MODA's AI Brand Operating System positioning.
 
-Live site: https://asksoforth.com
-
-- `/` entrance
-- `/studio/` studio
-- `/study.html` tell us about your brand
-- `/strategy-session.html` full-study questions (noindex)
-
-This repository is the public site only. Do not merge or deploy without founder approval.
+## Documentation Index
+- `docs/display-mapping.md` — safe client-facing naming map while preserving internal values.
+- `docs/operator-os-zapier-webhooks.md` — webhook route plan for HoneyBook/Tally/Zapier to Operator OS.
+- `docs/system-operations-journey.md` — system layers, onboarding sequence, responsibilities, and retainer flow.
+- `docs/domain-readiness.md` — custom domain and deployment boundary checklist.
